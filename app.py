@@ -1,10 +1,31 @@
 import uuid
 from dataclasses import dataclass, asdict
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, TYPE_CHECKING
 
-import folium
-import streamlit as st
-from streamlit_folium import st_folium
+# Import streamlit, folium, and streamlit_folium defensively. Some
+# environments or static analyzers may report unresolved imports if these
+# optional packages aren't installed. Use TYPE_CHECKING to satisfy linters
+# while avoiding runtime import errors.
+if TYPE_CHECKING:
+    # For type checkers only
+    import streamlit as st  # type: ignore
+    import folium  # type: ignore
+    from streamlit_folium import st_folium  # type: ignore
+else:
+    try:
+        import streamlit as st
+    except Exception:
+        st = None
+
+    try:
+        import folium
+    except Exception:
+        folium = None
+
+    try:
+        from streamlit_folium import st_folium
+    except Exception:
+        st_folium = None
 
 
 APP_TITLE = "Smart Valet"
